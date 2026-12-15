@@ -26,8 +26,9 @@
   --jp:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);-webkit-text-size-adjust:100%;overflow-x:clip}
+html,body{margin:0;overflow-x:hidden;max-width:100%}
+html{overscroll-behavior-x:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);-webkit-text-size-adjust:100%;position:relative;width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -65,7 +66,7 @@ h1{margin:0;font-size:clamp(34px,9vw,52px);line-height:1.15;font-weight:900;lett
 section{padding:44px 0}
 h2{margin:0 0 6px;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
 .sec-sub{margin:0 0 22px;color:var(--mute)}
-.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.shots{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
 .shot{flex:0 0 min(62vw,230px);scroll-snap-align:center;margin:0}
 .shot img{width:100%;aspect-ratio:390/844;object-fit:cover;display:block;border-radius:26px;border:6px solid #1a1412;box-shadow:0 14px 30px rgba(26,20,18,.18);background:var(--soft)}
@@ -80,6 +81,8 @@ h2{margin:0 0 6px;font-size:26px;font-weight:900;letter-spacing:-.02em;line-heig
 .steps li:nth-child(3) .k{background:linear-gradient(160deg,#f8e09a,#d9a93a);color:#3a2208}
 .steps b{display:block;font-size:17px;font-weight:900}
 .steps p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.55}
+.steps .gl{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5;color:#8a7d72}
+.steps .gl b{display:inline;font-size:inherit;font-weight:800;color:var(--ink)}
 
 /* ladder */
 .ladder{display:grid;gap:8px;margin:0;padding:0;list-style:none}
@@ -183,7 +186,7 @@ footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
       <ol class="steps">
         <li><span class="k" aria-hidden="true">練</span><div><b>수련</b><p>게임 4가지로 단어를 익혀요. 틀린 단어는 오답 노트에 모이고, 잊을 때쯤 다시 나와요.</p></div></li>
         <li><span class="k" aria-hidden="true">昇</span><div><b>승단 심사</b><p>목숨 3개로 30문제를 버티면 도장 격파! 이어서 50·100문제, 안 틀리면 별 3개.</p></div></li>
-        <li><span class="k" aria-hidden="true">伝</span><div><b>간판과 免許皆伝</b><p>깬 도장의 간판을 모아요. 끝까지 가면 금 간판, 전 단어 완주하면 免許皆伝.</p></div></li>
+        <li><span class="k" aria-hidden="true">伝</span><div><b>간판과 免許皆伝</b><p>깬 도장의 간판을 모아요. 끝까지 가면 금 간판, 전 단어 완주하면 免許皆伝.</p><small class="gl"><b>免許皆伝</b>(멘쿄카이덴): 스승이 제자에게 모든 기술을 다 가르쳤다고 인정하는 일. 무술에서 가장 높은 인정이에요.</small></div></li>
       </ol>
     </div>
   </section>
@@ -231,10 +234,10 @@ footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:ce
     <div class="wrap">
       <h2 id="h-faq">궁금한 점</h2>
       <div class="faq" style="margin-top:18px">
-        <details><summary>정말 무료예요?</summary><p>네. 광고도 가입도 없어요. 지금은 친구들과 테스트하는 버전이에요.</p></details>
-        <details><summary>기록은 어디에 저장돼요?</summary><p>휴대폰 안에만 저장돼요. 서버로 보내는 정보는 없어요. 아이폰은 브라우저에서 하던 기록이 홈 화면 앱으로 넘어가지 않으니, 먼저 설치하고 시작하는 걸 추천해요.</p></details>
-        <details><summary>인터넷이 없어도 돼요?</summary><p>한 번 열고 나면 인터넷 없이도 돼요. 인터넷이 될 때 열면 새 버전으로 자동으로 바뀌어요.</p></details>
-        <details><summary>앱스토어에도 나와요?</summary><p>준비 중이에요. 테스트에서 받은 의견을 반영해서 낼게요.</p></details>
+        <details><summary>정말 무료예요?</summary><p>지금은요 ^^</p></details>
+        <details><summary>기록은 어디에 저장돼요?</summary><p>휴대폰 안에만 저장돼요. 서버로 보내는 정보는 없어요. 아이폰은 브라우저에서 하던 기록이 홈 화면 앱으로 넘어가지 않으니, 설치해주세요</p></details>
+        <details><summary>인터넷이 없어도 돼요?</summary><p>한 번 열고 나면 인터넷 없이도 돼요. 비행기에서도 어디에서도 시간 때우기 딱 좋아요.</p></details>
+        <details><summary>앱스토어에도 나와요?</summary><p>넵. 이걸로 일확천금을 땡기고 퇴사할거니까요.</p></details>
       </div>
     </div>
   </section>
