@@ -1,0 +1,18 @@
+{
+  "id": "./play/",
+  "name": "일본어 도장",
+  "short_name": "일본어 도장",
+  "description": "가나부터 N1까지, 도장 깨며 외우는 일본어 단어 게임",
+  "lang": "ko",
+  "start_url": "./play/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#c3342a",
+  "theme_color": "#c3342a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
