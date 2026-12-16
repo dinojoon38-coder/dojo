@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 /* top bar */
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:var(--sat);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+.logo{touch-action:manipulation;-webkit-user-select:none;user-select:none;display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
 .logo i{font-style:normal;width:32px;height:32px;border-radius:8px;background:var(--tray);color:#fff;display:grid;place-items:center;font:800 15px var(--jp);transform:rotate(-6deg)}
 .logo b{color:var(--tray)}
 .topk{font-size:13px;color:var(--mute);text-align:right;line-height:1.3}
@@ -1260,18 +1260,26 @@ $('fbkgo').onclick=()=>openFbk();
 $('fbkgo').hidden=!FBK.url;
 addEventListener('online',fbkFlush);fbkFlush();
 /* ================= 관리자 모드 ================= */
+// 앱(웹뷰)에서는 prompt/confirm 창이 안 떠서, 게임 안의 창으로 물어봐요
+function admAsk(title,input){return new Promise(res=>{
+  const o=document.createElement('div');o.className='over';o.style.display='grid';
+  o.innerHTML=`<form class="fbks"><h2>${title}</h2>${input?'<input type="password" autocomplete="off" style="border:1.5px solid var(--line);border-radius:10px;padding:12px;font:16px var(--ui);background:var(--bg);color:var(--ink)">':''}<div class="row"><button type="button" class="btn">취소</button><button type="submit" class="btn pri">확인</button></div></form>`;
+  document.body.appendChild(o);const f=o.querySelector('form'),i=o.querySelector('input');if(i)setTimeout(()=>i.focus(),50);
+  const done=v=>{o.remove();res(v)};
+  o.querySelector('button[type=button]').onclick=()=>done(null);
+  f.onsubmit=ev=>{ev.preventDefault();done(i?i.value:true)};
+})}
 function admSet(on){if(on)localStorage.setItem('nihongo-dojo-admin','1');else localStorage.removeItem('nihongo-dojo-admin');location.replace(location.pathname)}
 if(ADM){
   const b=document.createElement('div');b.className='admbar';
   b.innerHTML='관리자 모드 · 전부 열림<button class="r" id="admreset">기록 초기화</button><button id="admoff">끄기</button>';
   document.body.appendChild(b);
-  $('admreset').onclick=()=>{if(confirm('관리자 모드 기록을 지울까요? (원래 내 기록은 그대로예요)')){localStorage.removeItem(KEY);location.reload()}};
-  $('admoff').onclick=()=>{if(confirm('관리자 모드를 끌까요? 원래 내 기록으로 돌아가요.'))admSet(false)};
+  $('admreset').onclick=async()=>{if(await admAsk('관리자 모드 기록을 지울까요? 원래 내 기록은 그대로예요.')){localStorage.removeItem(KEY);location.replace(location.pathname)}};
+  $('admoff').onclick=async()=>{if(await admAsk('관리자 모드를 끌까요? 원래 내 기록으로 돌아가요.'))admSet(false)};
 }
-if(ADMIN_CODE){let n=0,t0=0;$('logo').addEventListener('click',()=>{const now=Date.now();n=now-t0<700?n+1:1;t0=now;if(n<7)return;n=0;
-  if(ADM){if(confirm('관리자 모드를 끌까요?'))admSet(false);return}
-  const c=prompt('관리자 비밀말');if(c===ADMIN_CODE)admSet(true);else if(c!==null)toast('비밀말이 달라요')})}
-
+if(ADMIN_CODE){let n=0,t0=0;$('logo').addEventListener('click',async()=>{const now=Date.now();n=now-t0<700?n+1:1;t0=now;if(n<7)return;n=0;
+  if(ADM){if(await admAsk('관리자 모드를 끌까요?'))admSet(false);return}
+  const c=await admAsk('관리자 비밀말',true);if(c===null)return;if(c.trim()===ADMIN_CODE)admSet(true);else toast('비밀말이 달라요')})}
 }
 </script>
 <!-- ===== 웹 설치 (build-web.sh가 붙여 넣어요) ===== -->
