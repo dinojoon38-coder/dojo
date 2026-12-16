@@ -554,13 +554,14 @@ const LEVELS=[
   {id:'N1',name:'N1 도장',k:'一',grade:'최상급',bd:'一ノ道場'}];
 const LV_BY=Object.fromEntries(LEVELS.map((l,i)=>[l.id,{...l,i}]));
 const EXAM_N=30,REC=.7;
-/* 관리자 모드: ?admin=도장깨기 로 켜고 ?admin=off 로 꺼요. 로고를 7번 눌러도 돼요.
-   관리자 모드 기록은 따로 저장돼서, 끄면 원래 기록으로 돌아가요. */
-const ADMIN_CODE='도장깨기';
-(()=>{const u=new URLSearchParams(location.search),a=u.get('admin');if(a===null)return;
+/* 관리자 모드: 로고를 7번 누르고 비밀말을 넣으면 켜져요 (?admin=비밀말 도 돼요).
+   기록은 따로 저장돼서, 끄면 원래 기록으로 돌아가요.
+   공개 사이트(web/play)에는 build-web.sh가 비밀말을 비워서 아예 안 켜져요. */
+const ADMIN_CODE='';
+(()=>{const u=new URLSearchParams(location.search),a=u.get('admin');if(a===null||!ADMIN_CODE)return;
   if(a===ADMIN_CODE)localStorage.setItem('nihongo-dojo-admin','1');else if(a==='off')localStorage.removeItem('nihongo-dojo-admin');
   u.delete('admin');history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)})();
-const ADM=localStorage.getItem('nihongo-dojo-admin')==='1';
+const ADM=!!ADMIN_CODE&&localStorage.getItem('nihongo-dojo-admin')==='1';
 const KEY=ADM?'nihongo-dojo-admin-data':'nihongo-dojo';
 const blankLv=()=>({mas:{},miss:{},wrong:{},rev:{},best:0,box:{},due:{}});
 let store={v:1,lv:{},kana:{},how:'mcq',ks:'h',kr:'1',clear:{},stars:{},dan:{},kd:{},kaiden:{},day:{d:'',n:0},strk:{n:0,last:''},open:{kana:1},onb:0,cur:'kana'};
@@ -1267,7 +1268,7 @@ if(ADM){
   $('admreset').onclick=()=>{if(confirm('관리자 모드 기록을 지울까요? (원래 내 기록은 그대로예요)')){localStorage.removeItem(KEY);location.reload()}};
   $('admoff').onclick=()=>{if(confirm('관리자 모드를 끌까요? 원래 내 기록으로 돌아가요.'))admSet(false)};
 }
-{let n=0,t0=0;$('logo').addEventListener('click',()=>{const now=Date.now();n=now-t0<700?n+1:1;t0=now;if(n<7)return;n=0;
+if(ADMIN_CODE){let n=0,t0=0;$('logo').addEventListener('click',()=>{const now=Date.now();n=now-t0<700?n+1:1;t0=now;if(n<7)return;n=0;
   if(ADM){if(confirm('관리자 모드를 끌까요?'))admSet(false);return}
   const c=prompt('관리자 비밀말');if(c===ADMIN_CODE)admSet(true);else if(c!==null)toast('비밀말이 달라요')})}
 
